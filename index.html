@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Три кита стройности">
+  <title>Три кита стройности</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" rel="stylesheet">
+  <style>
+    :root { --wine:#870016; --wine-deep:#57000e; --milk:#fffdfa; --ink:#242123; --soft:#f8f3f0; --line:#e4d7d1; --article:720px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--milk); font-family:Manrope,Arial,sans-serif; font-size:18px; line-height:1.7; overflow-x:hidden; }
+    ::selection { color:#fff; background:var(--wine); }
+    .cursor, .cursor-dot { display:none; }
+    .page { position:relative; overflow:hidden; }
+    .masthead { width:min(var(--article),calc(100% - 44px)); margin:42px auto 0; padding:0 0 34px; color:var(--ink); background:var(--milk); border-bottom:1px solid var(--line); }
+    .masthead::after { display:none; }
+    .hero { width:100%; margin:0; }
+    .kicker { display:flex; gap:11px; align-items:center; color:var(--wine); font-size:10px; text-transform:uppercase; letter-spacing:.16em; font-weight:800; }
+    .kicker::before { content:""; display:block; width:28px; height:1px; background:var(--wine); }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { max-width:680px; color:var(--wine); font-family:Prata,Georgia,serif; font-size:clamp(38px,5vw,62px); line-height:1.12; letter-spacing:-.035em; margin:18px 0 18px; font-weight:400; }
+    .lead { max-width:690px; font-size:clamp(16px,1.5vw,19px); line-height:1.58; margin:0; color:var(--ink); }
+    .article { width:min(var(--article),calc(100% - 44px)); margin:0 auto; padding:38px 0; }
+    p { margin-bottom:1.25em; }
+    .article > p:first-child { font-size:1em; }
+    strong { font-weight:800; }
+    em { font-style:italic; font-family:Prata,Georgia,serif; font-size:.96em; }
+    .display-title { margin:1.15em 0 .7em; color:var(--wine); font-family:Prata,Georgia,serif; font-size:clamp(29px,4vw,43px); font-weight:400; line-height:1.18; letter-spacing:-.03em; }
+    .section-title { display:block; margin:0 0 1.05em; padding:0; color:var(--wine); background:none; font-family:Prata,Georgia,serif; font-size:clamp(28px,3.4vw,38px); line-height:1.22; font-weight:400; letter-spacing:-.035em; }
+    .sub-title { color:var(--wine); font-size:1.06em; font-weight:800; line-height:1.4; margin:1.9em 0 .72em; }
+    .callout { margin:1.8em 0; padding:17px 22px 17px; border-left:2px solid var(--wine); border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:transparent; font-size:1.04em; line-height:1.55; font-weight:700; }
+    .callout b { color:var(--wine); }
+    .quote { margin:1.8em 0; padding:0 0 0 20px; border-left:2px solid var(--wine); font-family:Prata,Georgia,serif; font-size:1.16em; line-height:1.55; }
+    figure { margin:2em 0; }
+    .photo { display:block; width:100%; max-width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:3px; box-shadow:0 10px 24px rgba(52,18,18,.12); }
+    .photo.animated { transition:transform .5s ease,box-shadow .5s ease; }
+    .photo.animated:hover { transform:translateY(-3px) scale(1.006); box-shadow:0 16px 32px rgba(52,18,18,.18); }
+    figcaption { margin-top:10px; font-size:12px; line-height:1.45; color:#887875; }
+    .gallery { width:min(var(--article),calc(100% - 44px)); margin:2.2em auto; display:grid; gap:10px; grid-template-columns:repeat(3,1fr); align-items:stretch; }
+    .gallery .photo { width:100%; height:auto; aspect-ratio:1/1; object-fit:contain; background:transparent; border:3px dashed #c6dded; border-radius:12px; }
+    .visual-slot { position:relative; min-height:225px; overflow:hidden; display:grid; place-items:center; border:1px dashed #c6b4ad; border-radius:3px; background:transparent; color:#8f7774; text-align:center; padding:20px; font-size:12px; line-height:1.4; }
+    .visual-slot::before { content:""; position:absolute; width:46px; height:1px; background:var(--wine); animation:float 5s ease-in-out infinite; }
+    .visual-slot span { z-index:1; max-width:170px; }
+    .reveal-group > *, figure.reveal { opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1); }
+    .reveal-group > *:nth-child(2) { transition-delay:.13s; }
+    .reveal-group > *:nth-child(3) { transition-delay:.26s; }
+    .reveal-group.is-visible > *, figure.reveal.is-visible { opacity:1; transform:none; }
+    .reveal-group.before-after > :first-child { transform:translateX(-26px); }
+    .reveal-group.before-after > :nth-child(2) { transform:translateY(24px); }
+    .reveal-group.before-after > :nth-child(3) { transform:translateX(26px); }
+    .reveal-group.before-after.is-visible > * { transform:none; }
+    ul { margin:-.45em 0 1.4em; padding-left:1.3em; }
+    li { padding-left:.28em; margin:.35em 0; }
+    .numbered { width:min(var(--article),calc(100% - 44px)); margin:2.3em auto .8em; counter-reset:item; }
+    .numbered h2 { text-align:left; color:var(--wine); font-family:Prata,Georgia,serif; font-size:clamp(29px,4vw,41px); line-height:1.2; font-weight:400; margin:0 0 .9em; letter-spacing:-.035em; }
+    .benefit { position:relative; padding:0 0 1.5em 70px; }
+    .benefit::before { counter-increment:item; content:counter(item); position:absolute; left:0; top:2px; width:42px; height:42px; display:grid; place-items:center; border:1.5px solid var(--wine); color:var(--wine); border-radius:50%; font-weight:800; font-size:16px; }
+    .benefit h3 { font-size:1.08em; line-height:1.4; margin:0 0 .7em; }
+    .benefit p { margin:0; }
+    .benefit ul { margin:.45em 0 1.2em; }
+    .price-band { width:min(var(--article),calc(100% - 44px)); margin:2.6em auto; padding:30px 34px; color:var(--ink); background:var(--milk); border:1px solid var(--wine); position:relative; overflow:hidden; }
+    .price-band::after { display:none; }
+    .price-band .inside { width:100%; position:relative; z-index:1; }
+    .price-band h2 { color:var(--wine); font-family:Prata,Georgia,serif; font-weight:400; font-size:clamp(31px,4vw,42px); line-height:1.1; letter-spacing:-.04em; margin:0 0 7px; }
+    .price { display:flex; align-items:baseline; gap:12px; margin:0 0 17px; }
+    .price s { color:#9d807b; font-size:18px; opacity:1; font-weight:600; }
+    .price b { color:var(--wine); font-family:Prata,Georgia,serif; font-size:clamp(40px,5vw,59px); letter-spacing:-.05em; }
+    .price-band p { font-size:1em; margin-bottom:.85em; }
+    .cta { display:inline-flex; align-items:center; justify-content:center; position:relative; isolation:isolate; width:min(100%,350px); min-height:58px; margin:.45em 0 1.8em; overflow:hidden; border:0; border-radius:3px; color:#fff; background:var(--wine); text-decoration:none; font-size:16px; letter-spacing:.06em; font-weight:800; text-transform:uppercase; box-shadow:0 9px 20px rgba(105,0,19,.16); transition:transform .25s ease, box-shadow .25s ease; }
+    .cta::after { content:""; position:absolute; inset:-40% auto -40% -35%; width:25%; transform:skewX(-18deg); background:rgba(255,255,255,.38); animation:shine 3.7s ease-in-out infinite; z-index:-1; }
+    .cta:hover { transform:translateY(-3px); box-shadow:0 19px 36px rgba(105,0,19,.31); }
+    .cta:focus-visible { outline:3px solid var(--wine); outline-offset:4px; }
+    .final-cta { text-align:center; padding-bottom:5px; }
+    .footer { padding:32px 22px 45px; color:#8f7774; text-align:center; font-size:12px; }
+    @keyframes photo-settle { from { opacity:0; transform:translateY(20px) scale(.985); } to { opacity:1; transform:none; } }
+    @keyframes float { 50% { transform:translateX(12px); } }
+    @keyframes shine { 0%,66% { left:-45%; } 83%,100% { left:128%; } }
+    @media (min-width:900px) and (hover:hover) and (pointer:fine) {
+      body, a, button { cursor:none; }
+      .cursor { display:block; width:32px; height:32px; position:fixed; top:0; left:0; pointer-events:none; border:1px solid var(--wine); border-radius:50%; transform:translate(-50%,-50%); z-index:10; transition:width .18s ease,height .18s ease,background .18s ease; }
+      .cursor-dot { display:block; width:6px; height:6px; position:fixed; top:0; left:0; pointer-events:none; border-radius:50%; background:var(--wine); transform:translate(-50%,-50%); z-index:11; }
+      body:has(a:hover) .cursor { width:48px; height:48px; background:rgba(135,0,22,.1); }
+    }
+    @media (max-width:640px) { body { font-size:16px; line-height:1.65; } .masthead { width:calc(100% - 36px); margin-top:28px; padding-bottom:26px; } .article { width:min(var(--article),calc(100% - 36px)); padding:28px 0; } .gallery { width:calc(100% - 36px); display:flex; gap:12px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-left:0; margin:1.7em auto; padding:0 0 10px; -webkit-overflow-scrolling:touch; scrollbar-width:thin; } .gallery > * { flex:0 0 84%; width:84%; scroll-snap-align:start; } .gallery .photo { height:auto; aspect-ratio:1/1; object-fit:contain; } .benefit { padding-left:63px; } .benefit::before { width:38px; height:38px; } .price-band { width:calc(100% - 36px); padding:24px 21px; margin:2em auto; } .cta { width:100%; } .callout { padding:15px 17px; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
+  <main class="page">
+    <header class="masthead"><div class="hero"><div class="kicker">Система от врача диетолога - эндокринолога</div><h1>ТРИ КИТА СТРОЙНОСТИ</h1><p class="lead">Как перестать ходить по кругу и выстроить питание, которое можно сохранять в обычной жизни — без качелей веса, страха перед едой и ощущения, что похудение стало второй работой.</p></div></header>
+    <article class="article">
+      <p>Давай ближе к делу. Я здесь не для того, чтобы в сотый раз объяснять тебе базовые правила питания или выдавать волшебный пендель для мотивации.</p>
+      <p>Скорее всего, информации у тебя уже столько, что впору самой консультировать подруг. При этом ты реально стараешься: покупаешь полезные продукты, сохраняешь рецепты, снова обещаешь себе не есть сладкое. Может, даже абонемент в зал купила. Сколько раз сходила — два или три?</p>
+      <p>А на выходе всё то же самое. Вес стоит или тут же возвращается. К вечеру тянет на всё, что весь день было нельзя. И снова эта мысль: <em>«ну почему я не могу просто нормально питаться?»</em></p>
+      <figure class="reveal"><img class="photo" src="https://optim.tildacdn.ink/tild3936-3436-4236-b437-396439633961/-/format/webp/______2.jpg.webp" alt=""><figcaption>Картинка</figcaption></figure>
+      <p>Если ты уже перепробовала кучу диет и готовых меню, скажу прямо: ещё один рацион на 1200 калорий тебя вряд ли спасет. Таких схем у тебя наверняка уже целая папка. Про детоксы и секретные жиросжигающие продукты тоже не будет. Волшебной таблетки ни у кого нет.</p>
+      <p>Моя задача — показать, почему ты не видишь результата, и дать систему, с которой не придётся каждый месяц начинать заново.</p>
+      <div class="callout">Отсутствие результата — это признак того, что у тебя <b>не было системы в питании.</b></div>
+      <h2 class="section-title">Почему ты всё делаешь, а результата не видишь?</h2>
+      <p>Обычно всё начинается бодро. Ты забиваешь холодильник овощами и героически проходишь мимо булок.</p>
+      <p>Но потом случается обычная жизнь: завал на работе, дети, ПМС, муж с пиццей.. Ты стараешься держаться, но голове предательский голос: «Что мне терять? Худой я всё равно никогда не буду. От пары кусочков ничего не изменится». Следом идет десерт с надеждой, что завтра ты всё исправишь и всё будет по другому. Точно!</p>
+      <p>Но проблема вовсе не в пицце и не в злополучном десерте.</p>
+      <p>А в том, что твоя стратегия рассчитана на “идеальные условия в вакууме”, в которых ты всегда бодра, в хорошем настроении и готовишь по 5 ланч-боксов каждый день. Жизнь почему-то отказывается сотрудничать.</p>
+      <p class="quote">Ведь чем строже правила, тем быстрее их нарушишь.</p>
+      <p>За 12 лет работы врачом я имела дело с сотнями женщин с похожими проблемами. И я убедилась: универсальные схемы не работают. Что толку считать калории, если ты не понимаешь, как работает твой организм? Поэтому я стала разбираться глубже и создала&nbsp;<strong>систему, которая одновременно помогает наладить питание, решить проблему перееданий и прокрастинации и откатов.</strong></p>
+      <p>С ней мои клиентки худеют, не подстраивая всю жизнь под диету. Спокойно едят, тусят, путешествуют и не начинают всё заново после каждого “неудачного дня”.</p>
+    </article>
+    <section class="gallery reveal-group before-after" aria-label="Картинка 1. Картинка 2. Картинка 3."><img class="photo animated" src="https://static.tildacdn.com/tild3532-6437-4532-a139-386165626463/ChatGPT_Image_13__20.png" alt=""><img class="photo animated" src="https://static.tildacdn.com/tild6439-3062-4266-b365-613663376166/photo_2026-07-24_20-.jpg" alt=""><img class="photo animated" src="https://static.tildacdn.com/tild6666-6532-4931-a566-613532626263/2026-08-13_20_11_11-.png" alt=""></section>
+    <article class="article">
+      <h2 class="section-title">Три кита стройности</h2>
+      <p>Давай покажу как работает моя система, и что из этого ты можешь забрать себе.<br>Есть всего три уровня, и каждый закрывает слепое пятно:</p>
+      <h3 class="sub-title">1.Питание, которое даёт энергию.</h3>
+      <p>Сколько раз ты слышала: молочку исключи, углеводы — зло, всё съеденное после 18:00 переходит в жир. Одно — полезно, другое — нет. Это создаёт только шум и паранойю вокруг еды.</p>
+      <p>Хочется, чтобы кто-то наконец сказал: КАК ПРАВИЛЬНО?</p>
+      <div class="callout"><b>Запомни:</b> еда — это ресурс, а не средство наказания или награды.</div>
+      <p>Ограничения и диеты до добра не доведут. Они только запускают знакомый круг:</p>
+      <ul><li>резкий дефицит, нехватка белка, витаминов;</li><li>организм истощается, копятся голод и напряжение;</li><li>срыв становится неизбежным;</li><li>чувство вины и попытка снова закрутить гайки.</li></ul>
+      <p><strong>Чтобы худеть, надо есть!</strong> Только так организм будет чувствовать себя в безопасности и перестанет цепляться за жир.</p>
+      <p>Только посмотри, как можно вкусно и качественно питаться и при этом становиться стройнее с каждым днём. И считать калории необязательно! Главное — во всём знать меру и соблюдать баланс.</p>
+    </article>
+    <section class="gallery reveal-group" aria-label="Картинка 1. Картинка 2. Картинка 3."><img class="photo animated" src="https://static.tildacdn.com/tild6162-3864-4435-b132-383839636165/photo_2026-08-13_20-.jpg" alt=""><img class="photo animated" src="https://static.tildacdn.com/tild3238-3361-4332-b737-653465336335/photo_2026-07-24_20-.jpg" alt=""><img class="photo animated" src="https://static.tildacdn.com/tild3162-3463-4863-a337-303365323238/photo_2026-08-13_20-.jpg" alt=""></section>
+    <article class="article">
+      <h3 class="sub-title">2.Осознанность в еде</h3>
+      <p>Задай себе простой вопрос: <strong>почему ты сейчас ешь?</strong> Потому что время подошло и так положено? Хочется успокоиться? Или просто захотелось чего-то вкусненького?</p>
+      <p>А между прочим, понимание, что именно тобой движет — ключевой навык стройных людей.</p>
+      <p>Тело постоянно с тобой разговаривает и посылает кучу сигналов. Важно научиться отличать физический голод от эмоций или внешних триггеров. Потому что в каждой ситуации действовать нужно по-разному.</p>
+      <p>Только после того, как ты научишься распознавать сигналы своего организма, уважать их и давать себе то, что реально нужно, а не затыкать всё едой. Тогда ты почувствуешь настоящую свободу и еда больше не будет тобой управлять.</p>
+      <h3 class="sub-title">3.Мышление, которое на твоей стороне.</h3>
+      <p>Я знаю, что ты сейчас скажешь: «да я всё про себя понимаю!»</p>
+      <p>Отвечу прямо: понимать — не значит делать. Если бы осознаний было достаточно, ты бы уже давно достигла своей цели. Но мозг устроен по-другому.</p>
+      <p>Когда доходит до дела, включается саботаж и старые установки: «У меня не получится», «Я опять всё испортила», «Не идеально — нет смысла». Ты требуешь от себя невозможного, обесцениваешь результат и снова всё бросаешь, не понимая что застряла внутри собственной головы.</p>
+      <p>Вот было бы здорово, если бы рядом оказался кто-то опытный: вовремя подставил плечо, объяснил, что с тобой происходит и как выйти из этой ловушки…</p>
+      <div class="callout"><b>И у меня есть для тебя решение.</b> Я предлагаю тебе стать частью моего закрытого клуба «Тарелочницы» и пройти эту систему пошагово</div>
+    </article>
+    <section class="numbered"><h2>Что ты получишь в клубе</h2><div class="benefit"><h3>Воркшоп «Питание без переедания»</h3><p>Пять уроков в записи с рабочей тетрадью и упражнениями:</p><ul><li>— Почему ты переедаешь</li><li>— Голод или привычка</li><li>— Как понять, что пора остановиться</li><li>— Как перестать заедать эмоции</li><li>— Что делать, если всё-таки сорвалась</li></ul><p>Узнаешь, как система работает на практике, и получишь техники для спокойного питания, при котором ты ешь в удовольствие — без перееданий и чувства вины.</p></div><div class="benefit"><h3>База знаний и готовые решения</h3><p>Я дам простые инструменты, как собирать тарелку без подсчета калорий и взвешивания, выбирать продукты и адаптировать питание под себя.</p><p>Завтраки, ужины, перекусы и варианты с собой - ответ на вечный вопрос «Что приготовить?»</p></div></section>
+    <article class="article"><p><strong>Но это ещё не всё.</strong> Каждый месяц я добавляю в клуб новые материалы: записываю подкасты, собираю подборки, отдельно разбираю гормоны, питание вопросы мотивации и дисциплины.</p></article>
+    <section class="price-band"><div class="inside"><h2>Сколько стоит?</h2><p class="price"><s>4990</s><b>1490</b></p><p>Обычная цена — 4990 ₽. Для читателей этой статьи — 1490 ₽ в течение 24 часов.</p><p>Это не подписка, а доступ к материалам навсегда. Можно купить очередную банку БАДов для похудения и ждать чуда. А можно за те же 1490 ₽ получить мою систему, поддержку и доступ к клубу навсегда.</p></div></section>
+    <article class="article"><h2 class="section-title">Почему стоит забрать сейчас.</h2><p>Через 24 часа цена вернётся к обычной, и вступить в клуб на этих условиях уже не получится.</p><p>Я поставила такую цену не случайно. Я правда считаю: отношения с телом, питание без жести и уважение к себе не должны быть роскошью. Это часть моей миссии — делать понятные и научные инструменты доступными. Не только тем, кто может позволить себе дорогое личное сопровождение.</p><p>Переходи по кнопке и выбирай удобный способ оплаты. Если появятся вопросы, напиши в поддержку — мы поможем.</p><div class="final-cta"><a class="cta" href="#" aria-label="Забрать за 1490">ЗАБРАТЬ ЗА 1490</a></div><p>Если сейчас мелькнуло «надо подумать», я понимаю. Но давай честно: ты думаешь не о стоимости. Ты боишься, что снова будет как раньше: купишь доступ, откроешь пару материалов и забросишь.</p><p>В клубе не нужно успеть всё за неделю и быть идеальной. Начни с одного материала и одного действия. Если застрянешь — я рядом и помогу разобраться. Уже в первую неделю ты поймёшь, на чём обычно сдуваешься и что делать дальше!</p><p>Кнопка всё ещё здесь. Увидимся в «Тарелочницах».</p><div class="final-cta"><a class="cta" href="#" aria-label="Вступить в клуб">ВСТУПИТЬ В КЛУБ</a></div></article>
+  </main>
+  <footer class="footer">ТРИ КИТА СТРОЙНОСТИ</footer>
+  <script>
+    const cursor = document.querySelector('.cursor'), dot = document.querySelector('.cursor-dot');
+    if (matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches) addEventListener('pointermove', e => { cursor.style.left = dot.style.left = e.clientX + 'px'; cursor.style.top = dot.style.top = e.clientY + 'px'; });
+    const revealItems = document.querySelectorAll('.reveal, .reveal-group');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver((entries, obs) => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); } }), { threshold:.16 });
+      revealItems.forEach(item => observer.observe(item));
+    } else revealItems.forEach(item => item.classList.add('is-visible'));
+  </script>
+</body>
+</html>
