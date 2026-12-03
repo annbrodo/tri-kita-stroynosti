@@ -37,11 +37,16 @@
     .quote { margin:1.8em 0; padding:0 0 0 20px; border-left:2px solid var(--wine); font-family:Prata,Georgia,serif; font-size:1.16em; line-height:1.55; }
     figure { margin:2em 0; }
     .photo { display:block; width:100%; max-width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:3px; box-shadow:0 10px 24px rgba(52,18,18,.12); }
-    .photo.animated { transition:transform .5s ease,box-shadow .5s ease; }
-    .photo.animated:hover { transform:translateY(-3px) scale(1.006); box-shadow:0 16px 32px rgba(52,18,18,.18); }
-    figcaption { margin-top:10px; font-size:12px; line-height:1.45; color:#887875; }
-    .gallery { width:min(var(--article),calc(100% - 44px)); margin:2.2em auto; display:grid; gap:10px; grid-template-columns:repeat(3,1fr); align-items:stretch; }
-    .gallery .photo { width:100%; height:auto; aspect-ratio:1/1; object-fit:contain; background:transparent; border:3px dashed #c6dded; border-radius:12px; }
+    .gallery-section { width:min(var(--article),calc(100% - 44px)); margin:2.2em auto; }
+    .gallery-label, .gallery-hint { color:#716866; font-size:12px; font-weight:400; }
+    .gallery-label { margin:0 0 12px; letter-spacing:.1em; }
+    .gallery-label.results { font-style:italic; }
+    .gallery-hint { display:none; margin:4px 0 0; text-align:right; }
+    .gallery-hint span { margin-left:.3em; }
+    .gallery { display:grid; gap:14px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .gallery-card { position:relative; isolation:isolate; overflow:hidden; aspect-ratio:1/1; border-radius:12px; background:#eee8e3; box-shadow:0 3px 6px rgba(52,18,18,.10),0 10px 24px rgba(52,18,18,.14); }
+    .gallery-card::before { content:""; position:absolute; inset:-14px; z-index:-1; background:var(--gallery-image) center / cover no-repeat; filter:blur(16px); }
+    .gallery .photo { width:100%; height:100%; object-fit:contain; border-radius:0; box-shadow:none; }
     .visual-slot { position:relative; min-height:225px; overflow:hidden; display:grid; place-items:center; border:1px dashed #c6b4ad; border-radius:3px; background:transparent; color:#8f7774; text-align:center; padding:20px; font-size:12px; line-height:1.4; }
     .visual-slot::before { content:""; position:absolute; width:46px; height:1px; background:var(--wine); animation:float 5s ease-in-out infinite; }
     .visual-slot span { z-index:1; max-width:170px; }
@@ -85,7 +90,7 @@
       .cursor-dot { display:block; width:6px; height:6px; position:fixed; top:0; left:0; pointer-events:none; border-radius:50%; background:var(--wine); transform:translate(-50%,-50%); z-index:11; }
       body:has(a:hover) .cursor { width:48px; height:48px; background:rgba(135,0,22,.1); }
     }
-    @media (max-width:640px) { body { font-size:16px; line-height:1.65; } .masthead { width:calc(100% - 36px); margin-top:28px; padding-bottom:26px; } .article { width:min(var(--article),calc(100% - 36px)); padding:28px 0; } .gallery { width:calc(100% - 36px); display:flex; gap:12px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-left:0; margin:1.7em auto; padding:0 0 10px; -webkit-overflow-scrolling:touch; scrollbar-width:thin; } .gallery > * { flex:0 0 84%; width:84%; scroll-snap-align:start; } .gallery .photo { height:auto; aspect-ratio:1/1; object-fit:contain; } .benefit { padding-left:63px; } .benefit::before { width:38px; height:38px; } .price-band { width:calc(100% - 36px); padding:24px 21px; margin:2em auto; } .cta { width:100%; } .callout { padding:15px 17px; } }
+    @media (max-width:640px) { body { font-size:16px; line-height:1.65; } .masthead { width:calc(100% - 36px); margin-top:28px; padding-bottom:26px; } .article { width:min(var(--article),calc(100% - 36px)); padding:28px 0; } .gallery-section { width:calc(100% - 36px); margin:1.7em auto; } .gallery { display:flex; gap:14px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:8px; margin-inline:-8px; padding:6px 8px 18px; scrollbar-width:thin; } .gallery-card { flex:0 0 84%; scroll-snap-align:start; } .gallery-hint { display:block; } .benefit { padding-left:63px; } .benefit::before { width:38px; height:38px; } .price-band { width:calc(100% - 36px); padding:24px 21px; margin:2em auto; } .cta { width:100%; } .callout { padding:15px 17px; } }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; } }
   </style>
 </head>
@@ -97,7 +102,7 @@
       <p>Давай ближе к делу. Я здесь не для того, чтобы в сотый раз объяснять тебе базовые правила питания или выдавать волшебный пендель для мотивации.</p>
       <p>Скорее всего, информации у тебя уже столько, что впору самой консультировать подруг. При этом ты реально стараешься: покупаешь полезные продукты, сохраняешь рецепты, снова обещаешь себе не есть сладкое. Может, даже абонемент в зал купила. Сколько раз сходила — два или три?</p>
       <p>А на выходе всё то же самое. Вес стоит или тут же возвращается. К вечеру тянет на всё, что весь день было нельзя. И снова эта мысль: <em>«ну почему я не могу просто нормально питаться?»</em></p>
-      <figure class="reveal"><img class="photo" src="https://optim.tildacdn.ink/tild3936-3436-4236-b437-396439633961/-/format/webp/______2.jpg.webp" alt=""><figcaption>Картинка</figcaption></figure>
+      <figure class="reveal"><img class="photo" src="https://optim.tildacdn.ink/tild3936-3436-4236-b437-396439633961/-/format/webp/______2.jpg.webp" alt=""></figure>
       <p>Если ты уже перепробовала кучу диет и готовых меню, скажу прямо: ещё один рацион на 1200 калорий тебя вряд ли спасет. Таких схем у тебя наверняка уже целая папка. Про детоксы и секретные жиросжигающие продукты тоже не будет. Волшебной таблетки ни у кого нет.</p>
       <p>Моя задача — показать, почему ты не видишь результата, и дать систему, с которой не придётся каждый месяц начинать заново.</p>
       <div class="callout">Отсутствие результата — это признак того, что у тебя <b>не было системы в питании.</b></div>
@@ -110,7 +115,21 @@
       <p>За 12 лет работы врачом я имела дело с сотнями женщин с похожими проблемами. И я убедилась: универсальные схемы не работают. Что толку считать калории, если ты не понимаешь, как работает твой организм? Поэтому я стала разбираться глубже и создала&nbsp;<strong>систему, которая одновременно помогает наладить питание, решить проблему перееданий и прокрастинации и откатов.</strong></p>
       <p>С ней мои клиентки худеют, не подстраивая всю жизнь под диету. Спокойно едят, тусят, путешествуют и не начинают всё заново после каждого “неудачного дня”.</p>
     </article>
-    <section class="gallery reveal-group before-after" aria-label="Картинка 1. Картинка 2. Картинка 3."><img class="photo animated" src="https://static.tildacdn.com/tild3532-6437-4532-a139-386165626463/ChatGPT_Image_13__20.png" alt=""><img class="photo animated" src="https://static.tildacdn.com/tild6439-3062-4266-b365-613663376166/photo_2026-07-24_20-.jpg" alt=""><img class="photo animated" src="https://static.tildacdn.com/tild6666-6532-4931-a566-613532626263/2026-08-13_20_11_11-.png" alt=""></section>
+    <section class="gallery-section" aria-labelledby="results-gallery">
+      <p class="gallery-label results" id="results-gallery">РЕЗУЛЬТАТ ДО/ПОСЛЕ</p>
+      <div class="gallery reveal-group before-after">
+        <div class="gallery-card" style="--gallery-image:url('https://static.tildacdn.com/tild3532-6437-4532-a139-386165626463/ChatGPT_Image_13__20.png')">
+          <img class="photo" src="https://static.tildacdn.com/tild3532-6437-4532-a139-386165626463/ChatGPT_Image_13__20.png" alt="Первый результат до и после">
+        </div>
+        <div class="gallery-card" style="--gallery-image:url('https://static.tildacdn.com/tild6439-3062-4266-b365-613663376166/photo_2026-07-24_20-.jpg')">
+          <img class="photo" src="https://static.tildacdn.com/tild6439-3062-4266-b365-613663376166/photo_2026-07-24_20-.jpg" alt="Второй результат до и после">
+        </div>
+        <div class="gallery-card" style="--gallery-image:url('https://static.tildacdn.com/tild6666-6532-4931-a566-613532626263/2026-08-13_20_11_11-.png')">
+          <img class="photo" src="https://static.tildacdn.com/tild6666-6532-4931-a566-613532626263/2026-08-13_20_11_11-.png" alt="Третий результат до и после">
+        </div>
+      </div>
+      <p class="gallery-hint">Листай <span aria-hidden="true">→</span></p>
+    </section>
     <article class="article">
       <h2 class="section-title">Три кита стройности</h2>
       <p>Давай покажу как работает моя система, и что из этого ты можешь забрать себе.<br>Есть всего три уровня, и каждый закрывает слепое пятно:</p>
@@ -123,7 +142,21 @@
       <p><strong>Чтобы худеть, надо есть!</strong> Только так организм будет чувствовать себя в безопасности и перестанет цепляться за жир.</p>
       <p>Только посмотри, как можно вкусно и качественно питаться и при этом становиться стройнее с каждым днём. И считать калории необязательно! Главное — во всём знать меру и соблюдать баланс.</p>
     </article>
-    <section class="gallery reveal-group" aria-label="Картинка 1. Картинка 2. Картинка 3."><img class="photo animated" src="https://static.tildacdn.com/tild6162-3864-4435-b132-383839636165/photo_2026-08-13_20-.jpg" alt=""><img class="photo animated" src="https://static.tildacdn.com/tild3238-3361-4332-b737-653465336335/photo_2026-07-24_20-.jpg" alt=""><img class="photo animated" src="https://static.tildacdn.com/tild3162-3463-4863-a337-303365323238/photo_2026-08-13_20-.jpg" alt=""></section>
+    <section class="gallery-section" aria-labelledby="plates-gallery">
+      <p class="gallery-label" id="plates-gallery">НАШИ ТАРЕЛОЧКИ</p>
+      <div class="gallery reveal-group">
+        <div class="gallery-card" style="--gallery-image:url('https://static.tildacdn.com/tild6162-3864-4435-b132-383839636165/photo_2026-08-13_20-.jpg')">
+          <img class="photo" src="https://static.tildacdn.com/tild6162-3864-4435-b132-383839636165/photo_2026-08-13_20-.jpg" alt="Коллаж с блюдами участниц">
+        </div>
+        <div class="gallery-card" style="--gallery-image:url('https://static.tildacdn.com/tild3238-3361-4332-b737-653465336335/photo_2026-07-24_20-.jpg')">
+          <img class="photo" src="https://static.tildacdn.com/tild3238-3361-4332-b737-653465336335/photo_2026-07-24_20-.jpg" alt="Сообщение участницы об итогах работы">
+        </div>
+        <div class="gallery-card" style="--gallery-image:url('https://static.tildacdn.com/tild3162-3463-4863-a337-303365323238/photo_2026-08-13_20-.jpg')">
+          <img class="photo" src="https://static.tildacdn.com/tild3162-3463-4863-a337-303365323238/photo_2026-08-13_20-.jpg" alt="Второй коллаж с блюдами участниц">
+        </div>
+      </div>
+      <p class="gallery-hint">Листай <span aria-hidden="true">→</span></p>
+    </section>
     <article class="article">
       <h3 class="sub-title">2.Осознанность в еде</h3>
       <p>Задай себе простой вопрос: <strong>почему ты сейчас ешь?</strong> Потому что время подошло и так положено? Хочется успокоиться? Или просто захотелось чего-то вкусненького?</p>
@@ -137,10 +170,10 @@
       <p>Вот было бы здорово, если бы рядом оказался кто-то опытный: вовремя подставил плечо, объяснил, что с тобой происходит и как выйти из этой ловушки…</p>
       <div class="callout"><b>И у меня есть для тебя решение.</b> Я предлагаю тебе стать частью моего закрытого клуба «Тарелочницы» и пройти эту систему пошагово</div>
     </article>
-    <section class="numbered"><h2>Что ты получишь в клубе</h2><div class="benefit"><h3>Воркшоп «Питание без переедания»</h3><p>Пять уроков в записи с рабочей тетрадью и упражнениями:</p><ul><li>— Почему ты переедаешь</li><li>— Голод или привычка</li><li>— Как понять, что пора остановиться</li><li>— Как перестать заедать эмоции</li><li>— Что делать, если всё-таки сорвалась</li></ul><p>Узнаешь, как система работает на практике, и получишь техники для спокойного питания, при котором ты ешь в удовольствие — без перееданий и чувства вины.</p></div><div class="benefit"><h3>База знаний и готовые решения</h3><p>Я дам простые инструменты, как собирать тарелку без подсчета калорий и взвешивания, выбирать продукты и адаптировать питание под себя.</p><p>Завтраки, ужины, перекусы и варианты с собой - ответ на вечный вопрос «Что приготовить?»</p></div></section>
+    <section class="numbered"><h2>Что ты получишь в клубе</h2><div class="benefit"><h3>Воркшоп «Питание без переедания»</h3><p>Пять уроков в записи с рабочей тетрадью и упражнениями:</p><ul><li>Почему ты переедаешь</li><li>Голод или привычка</li><li>Как понять, что пора остановиться</li><li>Как перестать заедать эмоции</li><li>Что делать, если всё-таки сорвалась</li></ul><p>Узнаешь, как система работает на практике, и получишь техники для спокойного питания, при котором ты ешь в удовольствие — без перееданий и чувства вины.</p></div><div class="benefit"><h3>База знаний и готовые решения</h3><p>Я дам простые инструменты, как собирать тарелку без подсчета калорий и взвешивания, выбирать продукты и адаптировать питание под себя.</p><p>Завтраки, ужины, перекусы и варианты с собой - ответ на вечный вопрос «Что приготовить?»</p></div></section>
     <article class="article"><p><strong>Но это ещё не всё.</strong> Каждый месяц я добавляю в клуб новые материалы: записываю подкасты, собираю подборки, отдельно разбираю гормоны, питание вопросы мотивации и дисциплины.</p></article>
     <section class="price-band"><div class="inside"><h2>Сколько стоит?</h2><p class="price"><s>4990</s><b>1490</b></p><p>Обычная цена — 4990 ₽. Для читателей этой статьи — 1490 ₽ в течение 24 часов.</p><p>Это не подписка, а доступ к материалам навсегда. Можно купить очередную банку БАДов для похудения и ждать чуда. А можно за те же 1490 ₽ получить мою систему, поддержку и доступ к клубу навсегда.</p></div></section>
-    <article class="article"><h2 class="section-title">Почему стоит забрать сейчас.</h2><p>Через 24 часа цена вернётся к обычной, и вступить в клуб на этих условиях уже не получится.</p><p>Я поставила такую цену не случайно. Я правда считаю: отношения с телом, питание без жести и уважение к себе не должны быть роскошью. Это часть моей миссии — делать понятные и научные инструменты доступными. Не только тем, кто может позволить себе дорогое личное сопровождение.</p><p>Переходи по кнопке и выбирай удобный способ оплаты. Если появятся вопросы, напиши в поддержку — мы поможем.</p><div class="final-cta"><a class="cta" href="#" aria-label="Забрать за 1490">ЗАБРАТЬ ЗА 1490</a></div><p>Если сейчас мелькнуло «надо подумать», я понимаю. Но давай честно: ты думаешь не о стоимости. Ты боишься, что снова будет как раньше: купишь доступ, откроешь пару материалов и забросишь.</p><p>В клубе не нужно успеть всё за неделю и быть идеальной. Начни с одного материала и одного действия. Если застрянешь — я рядом и помогу разобраться. Уже в первую неделю ты поймёшь, на чём обычно сдуваешься и что делать дальше!</p><p>Кнопка всё ещё здесь. Увидимся в «Тарелочницах».</p><div class="final-cta"><a class="cta" href="#" aria-label="Вступить в клуб">ВСТУПИТЬ В КЛУБ</a></div></article>
+    <article class="article"><h2 class="section-title">Почему стоит забрать сейчас.</h2><p>Через 24 часа цена вернётся к обычной, и вступить в клуб на этих условиях уже не получится.</p><p>Я поставила такую цену не случайно. Я правда считаю: отношения с телом, питание без жести и уважение к себе не должны быть роскошью. Это часть моей миссии — делать понятные и научные инструменты доступными. Не только тем, кто может позволить себе дорогое личное сопровождение.</p><p>Переходи по кнопке и выбирай удобный способ оплаты. Если появятся вопросы, напиши в поддержку — мы поможем.</p><div class="final-cta"><a class="cta" href="https://t.me/Anna_Brodovskaia_bot?start=dl-174656021196a4e1e28e66" aria-label="Забрать за 1490">ЗАБРАТЬ ЗА 1490</a></div><p>Если сейчас мелькнуло «надо подумать», я понимаю. Но давай честно: ты думаешь не о стоимости. Ты боишься, что снова будет как раньше: купишь доступ, откроешь пару материалов и забросишь.</p><p>В клубе не нужно успеть всё за неделю и быть идеальной. Начни с одного материала и одного действия. Если застрянешь — я рядом и помогу разобраться. Уже в первую неделю ты поймёшь, на чём обычно сдуваешься и что делать дальше!</p><p>Кнопка всё ещё здесь. Увидимся в «Тарелочницах».</p><div class="final-cta"><a class="cta" href="https://t.me/Anna_Brodovskaia_bot?start=dl-174656021196a4e1e28e66" aria-label="Вступить в клуб">ВСТУПИТЬ В КЛУБ</a></div></article>
   </main>
   <footer class="footer">ТРИ КИТА СТРОЙНОСТИ</footer>
   <script>
